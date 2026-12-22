@@ -23,13 +23,21 @@ A reproducible BERTopic and topic-interpretation evaluation pipeline analyzing *
 
 ## Methodology & Pipeline
 
-1. **Topic Modeling & Outlier Reduction:** Headlines were cleaned and modeled with BERTopic, producing **27 baseline topics** followed by a **3-round outlier reduction** (`c-TF-IDF`, `embeddings`, and `distributions`) and manual merging into **14 thematic clusters** (`4,138` assigned articles; `330` remaining outliers, `7.4%`).
-2. **Standardized Blind Evidence Packets:** To prevent syndicated wire duplicates from dominating prompts, each cluster was sampled into up to **8 representative + 10 random headlines** deduplicated at `cosine similarity >= 0.85`, paired with local `c-TF-IDF` key phrases.
-3. **Three-Way Controlled Evaluation:**
+## Methodology & Pipeline
+
+1. **Data Preprocessing & Deduplication (`src/clean_titles.py`):**
+   - **Corpus Funnel:** Started with **5,356 raw Media Cloud records** and removed **888 entries (16.6%)** through filtering and deduplication, yielding a final clean corpus of **4,468 articles** across **136 outlets** stored in Parquet format (`cleaned_titles.parquet`).
+   - **Language & Length Filtering:** Filtered raw exports to English-language articles (`en`, `eng`, `english`), normalized raw headline text, and dropped ultra-short or malformed titles (fewer than 5 characters).
+   - **Wire-Digest Filtering:** Removed recurring AP hourly news digest roundups via regex (`BOILERPLATE_PATTERN`) so multi-topic wire summaries would not distort cluster coherence.
+   - **Normalization & Two-Stage Deduplication:** Normalized article URLs and parsed publication timestamps, then deduplicated first by case-insensitive cleaned headline and second by normalized URL.
+   - **Embedding Cache Integrity:** Automatically invalidates any existing precomputed embedding cache (`title_embeddings.npy`) whenever preprocessing reruns, ensuring downstream embeddings always match the exact cleaned row index.
+2. **Topic Modeling, Outlier Reduction & Merging (`src/run_bertopic.py`, `src/merge_topics.py`):** Headlines were modeled with BERTopic into **27 baseline topics**, refined through a **3-round outlier reduction** (`c-TF-IDF`, `embeddings`, and `distributions`), and manually merged into **14 thematic clusters** (`4,138` assigned articles; `330` remaining outliers, `7.4%`). A direct-mention flag (`title_has_dc`) was also computed to quantify *topic spillover* versus headlines explicitly referencing data centers.
+3. **Standardized Blind Evidence Packets (`src/build_topic_evidence.py`):** To prevent near-duplicate syndicated coverage from dominating prompts, each cluster was sampled into up to **8 representative + 10 random headlines** deduplicated at `cosine similarity >= 0.85`, paired with local `c-TF-IDF` key phrases.
+4. **Three-Way Controlled Evaluation (`src/interpret_topics_*.py`, `src/merge_3way_comparison.py`):**
    - **Human Benchmark:** Blind manual reading of evidence cards prior to inspecting model outputs (with transparent verification notes for post-audit updates).
    - **Local Model (`qwen2.5:7b` via Ollama):** Zero-cost, privacy-preserving local inference (`temperature=0.1`, JSON mode).
    - **Cloud Model (`gemini-3.5-flash-lite`):** Structured Pydantic schema output under the exact same prompt and 50-word interpretation cap.
-
+   
 | Evaluator | Model / Mode | Avg / Max Length | Noise Abstention (#4, #13) | Primary Strength | Primary Failure Mode |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Human** | Blind manual review | 9.1 / 28 words | Reference (2/2) | Preserves true thematic weights | Susceptible to prior-knowledge bias (#6) |
