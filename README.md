@@ -1,6 +1,6 @@
 # Auditing LLM Topic Interpretation: Local 7B vs. Cloud LLM on AI Data Center News
 
-A reproducible BERTopic and topic-interpretation evaluation pipeline analyzing **4,468 cleaned news headlines** (filtered from 5,356 raw Media Cloud records) across **136 online outlets** (September 12 – December 12, 2026). Rather than accepting automated LLM topic labels at face value, this project benchmarks a **local open-source 7B model** (`qwen2.5:7b` via Ollama) and a **cloud LLM** (`gemini-3.5-flash-lite`) against a **blind human ground truth** using identical, deduplicated evidence packets.
+A reproducible BERTopic and topic-interpretation evaluation pipeline analyzing **4,468 cleaned news headlines** (filtered from 5,356 raw Media Cloud records) across **136 news sources** (September 12 – December 12, 2026). Rather than accepting automated LLM topic labels at face value, this project benchmarks a **local open-source 7B model** (`qwen2.5:7b` via Ollama) and a **cloud LLM** (`gemini-3.5-flash-lite`) against a **blind human ground truth** using identical, deduplicated evidence packets.
 
 ---
 
@@ -55,7 +55,7 @@ AI AND "data center"
 
 - **Date Range:** September 12, 2026 – December 12, 2026
 - **Corpus Size:** 5,356 raw records retrieved; 4,468 cleaned articles across 136 online news outlets after filtering and deduplication
-- **Media Cloud Collection:** `[Update to your exact Media Cloud collection]`
+- **Media Cloud Collection:** United States - National`
 
 ### Dehydrated Dataset Policy
 To respect publisher copyright and news licensing terms, **raw news headlines, article URLs, reading cards, and BERTopic representative document columns are excluded from this public repository**.
