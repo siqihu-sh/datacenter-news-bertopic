@@ -55,7 +55,7 @@ AI AND "data center"
 
 - **Date Range:** September 12, 2026 – December 12, 2026
 - **Corpus Size:** 5,356 raw records retrieved; 4,468 cleaned articles across 136 online news outlets after filtering and deduplication
-- **Media Cloud Collection:** United States - National`
+- **Media Cloud Collection:** United States - National
 
 ### Dehydrated Dataset Policy
 To respect publisher copyright and news licensing terms, **raw news headlines, article URLs, reading cards, and BERTopic representative document columns are excluded from this public repository**.
