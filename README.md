@@ -1,6 +1,6 @@
 # Auditing LLM Topic Interpretation: Local 7B vs. Cloud LLM on AI Data Center News
 
-1. **Topic Spillover Beyond Physical Infrastructure:** Although all 4,468 cleaned articles (filtered from 5,356 raw records) originated from a full-text Media Cloud query for `AI AND "data center"`, direct headline mentions of data centers concentrate heavily by volume in **Topic #1** (*Local Bans vs. Big Tech Push*, `n=1,020`, `94.7%` title mention). Much of the remaining coverage spills into chip geopolitics, AI stock volatility, corporate IPOs, and macroeconomics.
+A reproducible BERTopic and topic-interpretation evaluation pipeline analyzing **4,468 cleaned news headlines** (filtered from 5,356 raw Media Cloud records) across **136 online outlets** (September 12 – December 12, 2026). Rather than accepting automated LLM topic labels at face value, this project benchmarks a **local open-source 7B model** (`qwen2.5:7b` via Ollama) and a **cloud LLM** (`gemini-3.5-flash-lite`) against a **blind human ground truth** using identical, deduplicated evidence packets.
 
 ---
 
@@ -8,7 +8,7 @@
 
 ![Topic Distribution and Data Center Title Share](figures/topic_distribution_dc_share.png)
 
-1. **Topic Spillover Beyond Physical Infrastructure:** Although all 4,468 articles were retrieved with `AI AND "data center"`, direct headline mentions of data centers concentrate heavily in **Topic #1** (*Local Bans vs. Big Tech Push*, `n=1,020`, `94.7%` title mention). Much of the remaining coverage spills into chip geopolitics, AI stock volatility, corporate IPOs, and macroeconomics.
+1. **Topic Spillover Beyond Physical Infrastructure:** Although all 4,468 cleaned articles (filtered from 5,356 raw records) originated from a full-text Media Cloud query for `AI AND "data center"`, direct headline mentions of data centers concentrate heavily by volume in **Topic #1** (*Local Bans vs. Big Tech Push*, `n=1,020`, `94.7%` title mention). Much of the remaining coverage spills into chip geopolitics, AI stock volatility, corporate IPOs, and macroeconomics.
 2. **Forced Coherence in Local 7B Models (Hallucination Risk):** On the two noisy, scattered clusters that human review marked as uninterpretable (**Topics #4 and #13**), cloud Gemini accurately abstained (`2/2`), whereas local `qwen2.5:7b` fabricated plausible-sounding narratives (`0/2`) by stitching together high-frequency entities.
 3. **Subtle Over-Abstraction & Attribution Drift in Cloud LLMs:** Fact-checking sampled headlines confirmed **zero parametric memory leakage** on high-detail clusters (Topics #2 and #7). However, on mixed **Topic #11**, Gemini smoothed away the primary *"Google space-based data centers"* thread and generalized a single Finland forest-clearing investigation into multi-company *"legal investigations."* On **Topic #7**, it mildly overstated a `$1.4T–$2T` IPO valuation range as *"multi-trillion-dollar."*
 4. **Cross-Validation Value for Human Analysts:** On **Topic #6**, both models strictly anchored to FCC filings for SpaceX's orbital satellite data centers—catching a human prior bias that initially misread the cluster as *"data centers on Mars."*
@@ -20,8 +20,6 @@
 ![Weekly Topic Volume](figures/topic_trends_weekly.png)
 
 ---
-
-## Methodology & Pipeline
 
 ## Methodology & Pipeline
 
@@ -56,8 +54,8 @@ AI AND "data center"
 ```
 
 - **Date Range:** September 12, 2026 – December 12, 2026
-- - **Corpus Size:** 5,356 raw records retrieved; 4,468 cleaned articles across 136 online news outlets after filtering and deduplication
-- **Media Cloud Collection:** `[United States - National]`
+- **Corpus Size:** 5,356 raw records retrieved; 4,468 cleaned articles across 136 online news outlets after filtering and deduplication
+- **Media Cloud Collection:** `[Update to your exact Media Cloud collection]`
 
 ### Dehydrated Dataset Policy
 To respect publisher copyright and news licensing terms, **raw news headlines, article URLs, reading cards, and BERTopic representative document columns are excluded from this public repository**.
