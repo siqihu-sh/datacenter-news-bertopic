@@ -1,6 +1,6 @@
 # Auditing LLM Topic Interpretation: Local 7B vs. Cloud LLM on AI Data Center News
 
-A reproducible BERTopic and topic-interpretation evaluation pipeline analyzing **4,468 news headlines** across **136 online outlets** (September 12 – December 12, 2026). Rather than accepting automated LLM topic labels at face value, this project benchmarks a **local open-source 7B model** (`qwen2.5:7b` via Ollama) and a **cloud LLM** (`gemini-3.5-flash-lite`) against a **blind human ground truth** using identical, deduplicated evidence packets.
+1. **Topic Spillover Beyond Physical Infrastructure:** Although all 4,468 cleaned articles (filtered from 5,356 raw records) originated from a full-text Media Cloud query for `AI AND "data center"`, direct headline mentions of data centers concentrate heavily by volume in **Topic #1** (*Local Bans vs. Big Tech Push*, `n=1,020`, `94.7%` title mention). Much of the remaining coverage spills into chip geopolitics, AI stock volatility, corporate IPOs, and macroeconomics.
 
 ---
 
@@ -37,7 +37,7 @@ A reproducible BERTopic and topic-interpretation evaluation pipeline analyzing *
    - **Human Benchmark:** Blind manual reading of evidence cards prior to inspecting model outputs (with transparent verification notes for post-audit updates).
    - **Local Model (`qwen2.5:7b` via Ollama):** Zero-cost, privacy-preserving local inference (`temperature=0.1`, JSON mode).
    - **Cloud Model (`gemini-3.5-flash-lite`):** Structured Pydantic schema output under the exact same prompt and 50-word interpretation cap.
-   
+
 | Evaluator | Model / Mode | Avg / Max Length | Noise Abstention (#4, #13) | Primary Strength | Primary Failure Mode |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Human** | Blind manual review | 9.1 / 28 words | Reference (2/2) | Preserves true thematic weights | Susceptible to prior-knowledge bias (#6) |
@@ -56,7 +56,7 @@ AI AND "data center"
 ```
 
 - **Date Range:** September 12, 2026 – December 12, 2026
-- **Corpus Size:** 4,468 articles across 136 online news outlets
+- - **Corpus Size:** 5,356 raw records retrieved; 4,468 cleaned articles across 136 online news outlets after filtering and deduplication
 - **Media Cloud Collection:** `[United States - National]`
 
 ### Dehydrated Dataset Policy
